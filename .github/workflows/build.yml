@@ -9,6 +9,8 @@ on:
       - "_content/**"
       - "_data/**"
       - "css/**"
+      - "images/**"
+      - "*.html"
       - "build.py"
       - ".github/workflows/build.yml"
   workflow_dispatch:
