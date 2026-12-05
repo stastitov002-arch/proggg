@@ -1658,3 +1658,12 @@ body[data-page="about"] .editorial-content .prose > .stat-row {
     max-width: 100%;
   }
 }
+
+
+/* 2026-12-05 — partners hero: warm brown palette */
+body[data-page="partners"] .editorial-hero--partners {
+  background: radial-gradient(72% 125% at 92% 8%, rgba(200,165,114,.11), transparent 62%), linear-gradient(145deg, #30251f 0%, #211a17 72%, #171412 100%);
+}
+body[data-page="partners"] .editorial-hero__image--partner figcaption {
+  display: none;
+}
