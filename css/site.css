@@ -1608,3 +1608,67 @@ body[data-page="about"] .editorial-content .prose > .stat-row {
   .editorial-warranty-visual__terms strong { font-size:30px; }
   .editorial-partner-stamp { top:16px;left:16px;padding:9px 11px; }
 }
+
+
+/* 2026-12-05 — wider content layout for standards, warranty and partners */
+@media (min-width: 1100px) {
+  body[data-page="standards"] .editorial-content .prose,
+  body[data-page="warranty"] .editorial-content .prose,
+  body[data-page="partners"] .editorial-content .prose {
+    width: calc(100% - clamp(64px, 8vw, 144px));
+    max-width: 1640px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  body[data-page="standards"] .editorial-content .prose > p,
+  body[data-page="standards"] .editorial-content .prose > ul,
+  body[data-page="standards"] .editorial-content .prose > ol,
+  body[data-page="warranty"] .editorial-content .prose > p,
+  body[data-page="warranty"] .editorial-content .prose > ul,
+  body[data-page="warranty"] .editorial-content .prose > ol,
+  body[data-page="partners"] .editorial-content .prose > p,
+  body[data-page="partners"] .editorial-content .prose > ul,
+  body[data-page="partners"] .editorial-content .prose > ol {
+    max-width: 92ch;
+  }
+
+  body[data-page="standards"] .editorial-content .prose > .standards-intro,
+  body[data-page="standards"] .editorial-content .prose > .standards-topics,
+  body[data-page="standards"] .editorial-content .prose > .standards-rule,
+  body[data-page="standards"] .editorial-content .prose > .standards-checks,
+  body[data-page="warranty"] .editorial-content .prose > .info-grid,
+  body[data-page="warranty"] .editorial-content .prose > .journey,
+  body[data-page="warranty"] .editorial-content .prose > .stat-row,
+  body[data-page="warranty"] .editorial-content .prose > .acc,
+  body[data-page="partners"] .editorial-content .prose > .info-grid,
+  body[data-page="partners"] .editorial-content .prose > .journey,
+  body[data-page="partners"] .editorial-content .prose > .stat-row,
+  body[data-page="partners"] .editorial-content .prose > .acc {
+    width: 100%;
+    max-width: none;
+  }
+
+  body[data-page="warranty"] .editorial-hero__inner,
+  body[data-page="partners"] .editorial-hero__inner {
+    width: calc(100% - clamp(64px, 8vw, 144px));
+    max-width: 1640px;
+  }
+
+  body[data-page="warranty"] .editorial-hero__inner {
+    grid-template-columns: minmax(0, 1.08fr) minmax(400px, .92fr);
+    gap: clamp(44px, 5vw, 88px);
+  }
+
+  body[data-page="partners"] .editorial-hero__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(440px, .96fr);
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1099px) {
+  body[data-page="standards"] .editorial-content .prose,
+  body[data-page="warranty"] .editorial-content .prose,
+  body[data-page="partners"] .editorial-content .prose {
+    max-width: 100%;
+  }
+}
