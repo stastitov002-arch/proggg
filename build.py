@@ -1591,7 +1591,6 @@ def build_doc_page(doc: dict, name: str) -> str:
       </div>
     </div>
     <figure class="editorial-hero__image editorial-hero__image--partner">
-      <span class="editorial-partner-stamp" aria-hidden="true">40/60 <i>REAL PROJECT</i></span>
       <img src="images/uploads/photo_5386502620211519250_y.jpg" alt="Реализованная кухня 40/60 Design: тёмно-серые фасады, деревянные элементы и остров" width="1200" height="900" fetchpriority="high">
       <figcaption><span>РЕАЛИЗОВАННЫЙ ПРОЕКТ · КУХНЯ С ОСТРОВОМ</span><strong>От идеи и проекта до установленной мебели</strong></figcaption>
     </figure>
