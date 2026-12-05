@@ -1478,3 +1478,133 @@ body.cookie-open .fab{bottom:112px}
   .editorial-warranty-visual__note { font-size: 11px; }
   .editorial-hero__image--partner { aspect-ratio: 4 / 3; }
 }
+
+
+/* 2026-12-05 — wider editorial pages and refined warranty/partner hero */
+@media (min-width: 1100px) {
+  body[data-page="about"] .editorial-content .prose,
+  body[data-page="about"] .editorial-content__inner,
+  body[data-page="about"] .editorial-materials {
+    width: min(100% - 64px, 1640px);
+    max-width: 1640px !important;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  body[data-page="about"] .editorial-content .prose > p,
+  body[data-page="about"] .editorial-content .prose > ul,
+  body[data-page="about"] .editorial-content .prose > ol {
+    max-width: 92ch;
+  }
+  body[data-page="about"] .editorial-content .prose > h2 {
+    max-width: 34ch;
+  }
+}
+body[data-page="about"] .editorial-content .prose > .info-grid,
+body[data-page="about"] .editorial-content .prose > .journey,
+body[data-page="about"] .editorial-content .prose > .stat-row {
+  width: 100%;
+  max-width: none;
+}
+.editorial-warranty-visual__seal { display:none !important; }
+.editorial-warranty-visual__details {
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  padding:22px 24px 20px;
+  border:1px solid rgba(200,165,114,.34);
+  border-top:0;
+  background:linear-gradient(110deg,rgba(200,165,114,.13),rgba(200,165,114,.035));
+}
+.editorial-warranty-visual__eyebrow {
+  color:var(--c-gold-hi);
+  font:500 11px/1.3 var(--font-sans);
+  letter-spacing:.18em;
+  text-transform:uppercase;
+}
+.editorial-warranty-visual__terms {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+.editorial-warranty-visual__terms div {
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.editorial-warranty-visual__terms strong {
+  color:var(--c-gold-hi);
+  font:400 clamp(30px,3vw,42px)/1 var(--font-display);
+}
+.editorial-warranty-visual__terms span,
+.editorial-warranty-visual__details p {
+  color:var(--c-muted);
+  font:400 12px/1.5 var(--font-sans);
+  margin:0;
+}
+.editorial-hero__image--partner {
+  min-height:520px;
+  aspect-ratio:1.08 / 1;
+  border:1px solid rgba(200,165,114,.42);
+  padding:10px;
+  background:linear-gradient(145deg,rgba(200,165,114,.22),rgba(200,165,114,.025) 55%);
+  box-shadow:0 28px 80px rgba(0,0,0,.32);
+}
+.editorial-hero__image--partner img {
+  width:100%;
+  height:100%;
+  min-height:498px;
+  object-fit:cover;
+  filter:saturate(.78) contrast(1.04) brightness(.88);
+}
+.editorial-partner-stamp {
+  position:absolute;
+  z-index:2;
+  top:28px;
+  left:28px;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  padding:11px 14px;
+  color:#f0e8d8;
+  background:rgba(12,22,14,.82);
+  border:1px solid rgba(200,165,114,.55);
+  font:500 15px/1 var(--font-sans);
+  letter-spacing:.12em;
+}
+.editorial-partner-stamp i {
+  color:var(--c-gold-hi);
+  font:400 8px/1.4 var(--font-sans);
+  letter-spacing:.2em;
+}
+.editorial-hero__image--partner figcaption {
+  left:10px;
+  right:10px;
+  bottom:10px;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  padding:18px 20px;
+  background:linear-gradient(0deg,rgba(8,13,9,.96),rgba(8,13,9,.72));
+  border-top:1px solid rgba(200,165,114,.55);
+}
+.editorial-hero__image--partner figcaption span {
+  color:var(--c-gold-hi);
+  font:500 9px/1.3 var(--font-sans);
+  letter-spacing:.2em;
+}
+.editorial-hero__image--partner figcaption strong {
+  color:#f0e8d8;
+  font:400 clamp(17px,1.5vw,21px)/1.25 var(--font-display);
+}
+@media(max-width:900px) {
+  .editorial-hero__image--partner { min-height:0; aspect-ratio:16/11; padding:7px; }
+  .editorial-hero__image--partner img { min-height:0; }
+  .editorial-hero__image--partner figcaption { left:7px;right:7px;bottom:7px;padding:14px 15px; }
+  .editorial-partner-stamp { top:20px;left:20px; }
+}
+@media(max-width:640px) {
+  .editorial-warranty-visual__details { padding:17px 18px; }
+  .editorial-warranty-visual__terms { gap:12px; }
+  .editorial-warranty-visual__terms strong { font-size:30px; }
+  .editorial-partner-stamp { top:16px;left:16px;padding:9px 11px; }
+}
