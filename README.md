@@ -174,3 +174,18 @@ slug: skolko-stoit-kuhnya-na-zakaz-2026
 `requirements.html`, `about.html`, `warranty.html`, `partners.html`,
 `404.html`, `portfolio/*.html`, `articles/*.html`, `preview/**`,
 `sitemap.xml`, `robots.txt` — генерируются. Правьте источники и запускайте сборку.
+
+
+## Ветка коммерческой версии 40/60 Design
+
+Ветка `40-60-growth-copy` — отдельная рабочая копия для проверки коммерческой структуры и SEO. Основная ветка `main` и действующий домен не изменялись.
+
+Новые SEO-страницы хранятся в `_content/landing/*.md` и генерируются скриптом:
+
+```bash
+python build.py
+```
+
+Добавлены страницы: кухни, шкафы и гардеробные, корпусная мебель, стоимость кухни, условия для дизайнеров. Генератор создаёт HTML и добавляет URL в sitemap. См. `docs/seo-page-map.md`.
+
+Ветка не публикуется на GitHub Pages. Workflow `validate-growth-branch.yml` только собирает и проверяет сайт, затем сохраняет preview artifact; он не деплоит страницу на домен.

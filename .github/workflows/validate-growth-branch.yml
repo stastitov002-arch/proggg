@@ -1,0 +1,112 @@
+name: Validate 40/60 growth branch
+
+on:
+  push:
+    branches:
+      - 40-60-growth-copy
+    paths:
+      - "_content/**"
+      - "_data/**"
+      - "build.py"
+      - "css/**"
+      - "js/**"
+      - "images/**"
+      - "*.html"
+      - ".github/workflows/validate-growth-branch.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: validate-growth-branch
+  cancel-in-progress: true
+
+jobs:
+  build-and-check:
+    if: ${{ !contains(github.event.head_commit.message, '[skip ci]') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+        with:
+          ref: 40-60-growth-copy
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build static website
+        run: python build.py
+
+      - name: Check SEO pages and sitemap
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+
+          required = [
+              "index.html",
+              "kitchens.html",
+              "wardrobes.html",
+              "furniture.html",
+              "prices.html",
+              "designers.html",
+              "partners.html",
+              "warranty.html",
+              "sitemap.xml",
+          ]
+          missing = [name for name in required if not Path(name).is_file()]
+          if missing:
+              raise SystemExit(f"Missing generated files: {missing}")
+
+          checks = {
+              "kitchens.html": "Кухня на заказ",
+              "wardrobes.html": "Шкафы и гардеробные",
+              "furniture.html": "корпусная мебель",
+              "prices.html": "стоимость кухни",
+              "designers.html": "дизайнер",
+          }
+          for filename, phrase in checks.items():
+              html = Path(filename).read_text(encoding="utf-8").lower()
+              if phrase.lower() not in html:
+                  raise SystemExit(f"Expected phrase not found in {filename}: {phrase}")
+              if 'rel="canonical"' not in html:
+                  raise SystemExit(f"Canonical tag missing in {filename}")
+              if '<meta name="description"' not in html:
+                  raise SystemExit(f"Description tag missing in {filename}")
+
+          ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+          root = ET.parse("sitemap.xml").getroot()
+          urls = {node.text for node in root.findall("sm:url/sm:loc", ns)}
+          for filename in ["kitchens.html", "wardrobes.html", "furniture.html", "prices.html", "designers.html"]:
+              if "https://4060design.ru/" + filename not in urls:
+                  raise SystemExit(f"{filename} is missing from sitemap.xml")
+
+          print(f"SEO validation passed. Sitemap URLs: {len(urls)}")
+          PY
+
+      - name: Commit generated website pages to preview branch
+        run: |
+          git config user.name "40/60 preview bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add '*.html' portfolio/*.html articles/*.html sitemap.xml robots.txt
+          if git diff --cached --quiet; then
+            echo "Generated pages are already current"
+          else
+            git commit -m "build: regenerate 40/60 preview pages [skip ci]"
+            git push origin HEAD:40-60-growth-copy
+          fi
+
+      - name: Upload preview build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: 40-60-growth-site-preview
+          path: |
+            .
+            !.git/**
+            !.github/**
+            !__pycache__/**
+          if-no-files-found: error
+          retention-days: 14
