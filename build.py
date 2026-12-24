@@ -889,6 +889,21 @@ def load_doc(name: str) -> dict:
     }
 
 
+def load_landing_pages() -> list[dict]:
+    """Публичные SEO-страницы из _content/landing/*.md."""
+    folder = ROOT / "_content" / "landing"
+    pages: list[dict] = []
+    if not folder.exists():
+        return pages
+    for path in sorted(folder.glob("*.md")):
+        meta, body = parse_front_matter(read(path))
+        slug = str(meta.get("slug") or path.stem).strip()
+        if not slug or meta.get("draft"):
+            continue
+        pages.append({"meta": meta, "body_html": md(body.strip()), "slug": slug})
+    return pages
+
+
 # --------------------------------------------------------------------------
 # компоненты
 # --------------------------------------------------------------------------
@@ -1636,6 +1651,53 @@ def build_doc_page(doc: dict, name: str) -> str:
     )
 
 
+def build_landing_page(item: dict) -> str:
+    """Унифицированная SEO-страница услуги, стоимости или партнёрского сегмента."""
+    meta = item.get("meta", {})
+    slug = str(item.get("slug") or "")
+    h1 = str(meta.get("h1") or meta.get("title") or "Индивидуальная мебель")
+    title = str(meta.get("seo_title") or meta.get("title") or (h1 + " | 40/60 Design"))
+    description = str(meta.get("description") or "")
+    eyebrow = str(meta.get("eyebrow") or "40/60 Design")
+    lead = str(meta.get("lead") or "")
+    crumbs = breadcrumbs([("index.html", "Главная"), ("", h1)])
+    hero = (
+        '<section class="phero"><div class="phero__in">' + crumbs +
+        '<p class="eyebrow">' + esc(eyebrow) + '</p>' +
+        '<h1 class="phero__title">' + esc(h1) + '</h1>' +
+        '<p class="phero__sub">' + esc(lead) + '</p>' +
+        '<div class="btn-row" style="margin-top:24px">' +
+        '<button class="btn btn--solid" type="button" data-modal-open="lead">Отправить проект</button>' +
+        '<a class="btn btn--ghost" href="portfolio.html">Посмотреть проекты</a></div></div></section>'
+    )
+    content = '<section class="sec sec--tight"><div class="wrap prose landing-content">' + item.get("body_html", "") + '</div></section>'
+    if str(meta.get("form", "")).strip() == "partner":
+        extra = partner_form()
+    else:
+        extra = cta_band(
+            title="Есть планировка или дизайн-проект? <em>Обсудим ваш заказ</em>",
+            sub="Пришлите размеры, чертёж или фотографии помещения. Сначала уточним задачу и исходные данные, затем согласуем формат и стоимость проектирования.",
+            button="Отправить проект"
+        )
+    schema = {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": h1,
+        "description": description,
+        "provider": {"@type": "Organization", "name": BRAND, "url": SITE},
+        "areaServed": {"@type": "City", "name": "Москва"}
+    }
+    return page(
+        title=title,
+        description=description,
+        canonical=SITE + "/" + slug + ".html",
+        body=hero + content + extra,
+        active=slug + ".html",
+        ld=[schema],
+        og_image=str(meta.get("og_image") or "images/og-cover.jpg")
+    )
+
+
 def partner_form() -> str:
     """Форма заявки на партнёрство — как в исходнике, но на общих компонентах."""
     spheres = ["Дизайнер интерьеров", "Агентство недвижимости", "Строительная компания", "Мебельный салон", "Другое"]
@@ -1859,11 +1921,14 @@ def main() -> int:
     projects = [p for p in all_projects if not p["draft"]]
     articles = load_articles()
     published = [a for a in articles if not a["draft"]]
+    landing_pages = load_landing_pages()
     today = date.today().isoformat()
 
     write(ROOT / "index.html", build_index(site, projects, articles))
     write(ROOT / "portfolio.html", build_portfolio(projects))
     write(ROOT / "articles.html", build_articles_index(articles))
+    for landing in landing_pages:
+        write(ROOT / (landing["slug"] + ".html"), build_landing_page(landing))
 
     generated: set[Path] = set()
 
@@ -1920,6 +1985,7 @@ def main() -> int:
              ("standards.html", today), ("requirements.html", today),
              ("about.html", today), ("warranty.html", today), ("partners.html", today)]
     paths += [(f"portfolio/{p['slug']}.html", today) for p in projects]
+    paths += [(landing["slug"] + ".html", today) for landing in landing_pages]
     paths += [(f"articles/{a['slug']}.html", iso_date(a["updated"] or a["date"])) for a in published]
     write(ROOT / "sitemap.xml", build_sitemap(paths))
     write(ROOT / "robots.txt", build_robots())
