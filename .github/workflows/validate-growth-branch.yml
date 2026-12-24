@@ -91,7 +91,7 @@ jobs:
         run: |
           git config user.name "40/60 preview bot"
           git config user.email "actions@users.noreply.github.com"
-          git add index.html kitchens.html wardrobes.html furniture.html prices.html designers.html partners.html warranty.html standards.html sitemap.xml robots.txt
+          git add '*.html' portfolio/*.html articles/*.html sitemap.xml robots.txt
           if git diff --cached --quiet; then
             echo "Generated pages are already current"
           else
