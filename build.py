@@ -47,11 +47,11 @@ TG = "https://t.me/design4060"
 TG_NAME = "@design4060"
 
 NAV = [
-    ("about.html", "О нас"),
-    ("portfolio.html", "Портфолио"),
-    ("standards.html", "Стандарты"),
-    ("articles.html", "Статьи"),
-    ("warranty.html", "Гарантия"),
+    ("kitchens.html", "Кухни"),
+    ("wardrobes.html", "Шкафы"),
+    ("portfolio.html", "Проекты"),
+    ("prices.html", "Цены"),
+    ("articles.html", "Журнал"),
     ("partners.html", "Партнёрам"),
 ]
 
@@ -559,7 +559,7 @@ def footer(base: str = "") -> str:
   <div class="ftr__in">
     <div class="ftr__brand">
       {brand_block(base)}
-      <p class="ftr__tag" data-cms="common.tagline">Студия интерьерной мебели. Кухни и корпусная мебель на заказ в Москве и области: проектирование, комплектация, производство и монтаж.</p>
+      <p class="ftr__tag" data-cms="common.tagline">40/60 Design проектирует индивидуальную мебель для квартир и домов в Москве и области. Организуем изготовление у партнёра и ведём проект до монтажа.</p>
     </div>
     <div>
       <p class="ftr__col-title">Разделы</p>
@@ -607,7 +607,7 @@ def modals(base: str = "") -> str:
       </svg>
     </button>
     <p class="modal__eyebrow">Заявка</p>
-    <h2 class="modal__title" id="lead-title">Рассчитаем стоимость кухни</h2>
+    <h2 class="modal__title" id="lead-title">Обсудим ваш мебельный проект</h2>
     <p class="modal__sub">Оставьте контакт — дизайнер свяжется в течение 15 минут, уточнит размеры и пришлёт смету. Замер и расчёт бесплатны.</p>
     <div class="form-success">
       <div class="form-success__icon">✓</div>
@@ -1651,7 +1651,7 @@ def partner_form() -> str:
         <a class="btn" href="{PHONE1_HREF}">{PHONE1}</a>
       </div>
       <ul class="steps" style="margin-top:28px;grid-template-columns:1fr 1fr">
-        <li class="steps__item"><span class="steps__num">01</span><div><p class="steps__title">Заявка</p><p class="steps__text">Отвечаем в течение 15 минут</p></div></li>
+        <li class="steps__item"><span class="steps__num">01</span><div><p class="steps__title">Заявка</p><p class="steps__text">Связываемся в рабочее время</p></div></li>
         <li class="steps__item"><span class="steps__num">02</span><div><p class="steps__title">Договор</p><p class="steps__text">Условия и вознаграждение</p></div></li>
         <li class="steps__item"><span class="steps__num">03</span><div><p class="steps__title">Проект</p><p class="steps__text">Берём работу на себя</p></div></li>
         <li class="steps__item"><span class="steps__num">04</span><div><p class="steps__title">Выплата</p><p class="steps__text">После сдачи объекта</p></div></li>
