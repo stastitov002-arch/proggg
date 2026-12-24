@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: validate-growth-branch
@@ -24,6 +24,7 @@ concurrency:
 
 jobs:
   build-and-check:
+    if: ${{ !contains(github.event.head_commit.message, '[skip ci]') }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout branch
@@ -85,6 +86,18 @@ jobs:
 
           print(f"SEO validation passed. Sitemap URLs: {len(urls)}")
           PY
+
+      - name: Commit generated website pages to preview branch
+        run: |
+          git config user.name "40/60 preview bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add index.html kitchens.html wardrobes.html furniture.html prices.html designers.html partners.html warranty.html standards.html sitemap.xml robots.txt
+          if git diff --cached --quiet; then
+            echo "Generated pages are already current"
+          else
+            git commit -m "build: regenerate 40/60 preview pages [skip ci]"
+            git push origin HEAD:40-60-growth-copy
+          fi
 
       - name: Upload preview build artifact
         uses: actions/upload-artifact@v4
