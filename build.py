@@ -67,14 +67,14 @@ TYPE_BY_PREFIX = {
 BUDGETS = [("0", "До 300 000 ₽"), ("1", "300 000–500 000 ₽"), ("2", "От 500 000 ₽")]
 
 DEFAULT_TPK = [
-    {"num": "01", "icon": "📞", "title": "Консультация", "text": "Наш дизайнер встретит вас в шоуруме и проконсультирует по материалам."},
-    {"num": "02", "icon": "📐", "title": "Замер", "text": "Делаем точный замер на объекте, чтобы мебель встала идеально."},
-    {"num": "03", "icon": "📋", "title": "Проект", "text": "Полный проект с учётом пожеланий, особенностей помещения и бюджета."},
-    {"num": "04", "icon": "🪑", "title": "Мебель", "text": "Производим корпусную мебель на заказ по индивидуальным размерам из проверенных материалов."},
-    {"num": "05", "icon": "🔌", "title": "Техника", "text": "Подбираем и комплектуем кухню надёжной встраиваемой техникой."},
-    {"num": "06", "icon": "🧱", "title": "Камень", "text": "Изготавливаем столешницы и фартуки: кварц, акрил, натуральный камень."},
-    {"num": "07", "icon": "🚚", "title": "Доставка", "text": "Доставим всё до квартиры в целости — в установленный день."},
-    {"num": "08", "icon": "🔧", "title": "Сборка", "text": "Соберём мебель на месте, подключим технику и проверим результат."},
+    {"num": "01", "icon": "📞", "title": "Задача и бюджет", "text": "Уточняем помещение, пожелания, бюджет и сроки проекта."},
+    {"num": "02", "icon": "📐", "title": "Замер и планировка", "text": "Фиксируем размеры, коммуникации и ограничения помещения."},
+    {"num": "03", "icon": "📋", "title": "Проект и спецификация", "text": "Согласуем конструкцию, материалы, фурнитуру и комплектацию."},
+    {"num": "04", "icon": "🤝", "title": "Изготовление у партнёра", "text": "Передаём утверждённую документацию производственной площадке."},
+    {"num": "05", "icon": "🔎", "title": "Контроль комплектации", "text": "Сверяем изделия с проектом и согласованной спецификацией."},
+    {"num": "06", "icon": "🚚", "title": "Доставка", "text": "Координируем доставку и готовность помещения к монтажу."},
+    {"num": "07", "icon": "🔧", "title": "Монтаж", "text": "Организуем установку и проверку работы механизмов."},
+    {"num": "08", "icon": "✓", "title": "Приёмка и сервис", "text": "Фиксируем результат и порядок дальнейшего обращения по проекту."},
 ]
 
 DEFAULT_STEPS = [
@@ -91,10 +91,10 @@ DEFAULT_STEPS = [
 ]
 
 DEFAULT_PROD_ITEMS = [
-    {"num": "01", "title": "Замер и проект", "text": "Бесплатно, с учётом коммуникаций"},
-    {"num": "02", "title": "Смета", "text": "Фиксированная, без «доплат»"},
-    {"num": "03", "title": "Производство", "text": "21 день, фотоотчёт из цеха"},
-    {"num": "04", "title": "Монтаж", "text": "Своей бригадой, с уборкой"},
+    {"num": "01", "title": "Проект и спецификация", "text": "Документы и состав заказа согласует 40/60"},
+    {"num": "02", "title": "Изготовление", "text": "На партнёрской производственной площадке"},
+    {"num": "03", "title": "Проверка", "text": "Сверка с проектом и комплектацией"},
+    {"num": "04", "title": "Доставка и монтаж", "text": "Координация и приёмка результата"},
 ]
 
 DEFAULT_FAQ = [
@@ -751,7 +751,7 @@ def page(
 def cta_band(title: str = "", sub: str = "", button: str = "", base: str = "", _site: dict | None = None) -> str:
     cta = (_site or {}).get("cta") or {}
     title = title or cta.get("title") or "Отправьте размеры или дизайн-проект — <em>рассчитаем стоимость</em>"
-    sub = sub or cta.get("sub") or "Смета с реальными ценами на материалы и фурнитуру. Замер и расчёт — бесплатно, по Москве и ближнему МО."
+    sub = sub or cta.get("sub") or "Пришлите планировку или размеры. Уточним задачу и согласуем формат предварительного расчёта."
     button = button or cta.get("button") or "Рассчитать кухню"
     second = cta.get("button2") or "Написать в Telegram"
     bg = norm_path(cta.get("image") or "images/cta-bg.jpg")
@@ -1135,14 +1135,14 @@ def build_index(site: dict, projects: list[dict], articles: list[dict]) -> str:
     <div class="hero__veil"></div>
   </div>
   <div class="hero__in">
-    <p class="hero__eyebrow" data-cms="hero.eyebrow">{esc(hero.get('eyebrow') or 'Производство мебели · Москва')}</p>
+    <p class="hero__eyebrow" data-cms="hero.eyebrow">{esc(hero.get('eyebrow') or 'Индивидуальная мебель · Москва и область')}</p>
     <h1 class="hero__title" data-cms="hero.title">{hero.get('title') or 'Кухни, которые <em>живут</em> дольше ремонта<span style="color:var(--c-gold-hi)">.</span>'}</h1>
-    <p class="hero__sub" data-cms="hero.subtitle">{esc(hero.get('subtitle') or 'Проектируем и производим кухни и корпусную мебель по индивидуальным размерам. Своё производство, срок 21 день, гарантия 3 года.')}</p>
+    <p class="hero__sub" data-cms="hero.subtitle">{esc(hero.get('subtitle') or 'Проектируем кухни и корпусную мебель по индивидуальным размерам. Организуем изготовление на партнёрской площадке и ведём заказ до монтажа.')}</p>
     <div class="hero__badges">
-      <span class="hero__badge" data-cms="hero.badge1">{esc(hero.get('badge1') or '21 день')}</span>
-      <span class="hero__badge" data-cms="hero.badge2">{esc(hero.get('badge2') or 'Гарантия 3 года')}</span>
+      <span class="hero__badge" data-cms="hero.badge1">{esc(hero.get('badge1') or 'Индивидуальный проект')}</span>
+      <span class="hero__badge" data-cms="hero.badge2">{esc(hero.get('badge2') or 'Контроль 40/60')}</span>
       <span class="hero__badge" data-cms="hero.badge3">{esc(hero.get('badge3') or 'От 150 000 ₽')}</span>
-      <span class="hero__badge" data-cms="hero.badge4">{esc(hero.get('badge4') or 'Замер бесплатно')}</span>
+      <span class="hero__badge" data-cms="hero.badge4">{esc(hero.get('badge4') or 'Комплектация по спецификации')}</span>
     </div>
     <div class="hero__actions">
       <a class="btn btn--solid" href="portfolio.html" data-cms="hero.btn1">{esc(hero.get('btn1') or 'Смотреть проекты')}</a>
@@ -1358,7 +1358,7 @@ def build_project(p: dict, all_projects: list[dict], base: str = "../", noindex:
         {price_block}
         <ul class="spec__list" style="list-style:none">{spec_rows}</ul>
         <button type="button" class="btn btn--solid btn--block" data-modal-open="lead" data-project="{esc(p['title'])}">Рассчитать похожую кухню</button>
-        <p style="font-size:11px;color:var(--c-muted);margin:10px 0 0">Замер и расчёт — бесплатно. Ответим в течение 15 минут.</p>
+        <p style="font-size:11px;color:var(--c-muted);margin:10px 0 0">Пришлите планировку или размеры. Условия расчёта согласуем до начала проектирования.</p>
       </aside>
     </div>
     <div class="proj__desc">
@@ -1735,7 +1735,7 @@ def partner_form() -> str:
         <li class="steps__item"><span class="steps__num">01</span><div><p class="steps__title">Заявка</p><p class="steps__text">Связываемся в рабочее время</p></div></li>
         <li class="steps__item"><span class="steps__num">02</span><div><p class="steps__title">Договор</p><p class="steps__text">Условия и вознаграждение</p></div></li>
         <li class="steps__item"><span class="steps__num">03</span><div><p class="steps__title">Проект</p><p class="steps__text">Берём работу на себя</p></div></li>
-        <li class="steps__item"><span class="steps__num">04</span><div><p class="steps__title">Выплата</p><p class="steps__text">После сдачи объекта</p></div></li>
+        <li class="steps__item"><span class="steps__num">04</span><div><p class="steps__title">Выплата</p><p class="steps__text">По согласованным условиям проекта</p></div></li>
       </ul>
     </div>
     <div class="spec" style="position:static">
