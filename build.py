@@ -593,7 +593,7 @@ def footer(base: str = "") -> str:
     </div>
   </div>
   <div class="ftr__bottom">
-    <span data-cms="common.copyright">© 2009–<span data-year>2026</span> {BRAND}. Производство мебели на заказ в Москве.</span>
+    <span data-cms="common.copyright">© <span data-year>2026</span> {BRAND}. Индивидуальная мебель на заказ в Москве.</span>
     <span>Москва и Московская область · <a href="{base}requirements.html">Требования к мебели</a></span>
   </div>
 </footer>"""
@@ -1004,7 +1004,7 @@ def build_index(site: dict, projects: list[dict], articles: list[dict]) -> str:
     <div class="sec__head">
       <div>
         <p class="eyebrow" data-cms="standardsBlock.eyebrow">{esc(std_head.get('eyebrow') or 'Стандарты')}</p>
-        <h2 class="display display--xl" data-cms="standardsBlock.title">{std_head.get('title') or 'Как мы производим <em>мебель</em>'}</h2>
+        <h2 class="display display--xl" data-cms="standardsBlock.title">{std_head.get('title') or 'Как мы контролируем <em>результат</em>'}</h2>
       </div>
       <div>
         <p class="lead" data-cms="standardsBlock.lead">{esc(std_head.get('lead') or 'Правила, по которым проектируем, собираем и сдаём мебель: материалы, фурнитура, допуски, контроль и гарантия.')}</p>
@@ -1595,14 +1595,14 @@ def build_doc_page(doc: dict, name: str) -> str:
     </div>
     <div class="editorial-warranty-visual">
       <div class="editorial-warranty-visual__photo">
-        <img src="images/hero.jpg" alt="Кухня 40/60 Design в интерьере" width="1200" height="900" fetchpriority="high">
+        <img src="images/hero.jpg" alt="Мебель 40/60 Design в интерьере" width="1200" height="900" fetchpriority="high">
       </div>
-      <div class="editorial-warranty-visual__seal" aria-label="Три года гарантии на корпус, фасады и фурнитуру">
-        <span class="editorial-warranty-visual__number">3</span>
-        <span class="editorial-warranty-visual__label">года</span>
-        <span class="editorial-warranty-visual__note">на корпус, фасады и фурнитуру</span>
+      <div class="editorial-warranty-visual__seal" aria-label="Гарантийные условия фиксируются в договоре">
+        <span class="editorial-warranty-visual__number">40/60</span>
+        <span class="editorial-warranty-visual__label">сервис</span>
+        <span class="editorial-warranty-visual__note">условия по каждому элементу — в договоре и спецификации</span>
       </div>
-      <p class="editorial-warranty-visual__foot">1 год на монтажные работы. Сроки по столешницам фиксируются в договоре.</p>
+      <p class="editorial-warranty-visual__foot">Порядок обращения, сроки и границы гарантийных обязательств фиксируются в документах проекта.</p>
     </div>
   </div>
 </section>"""
