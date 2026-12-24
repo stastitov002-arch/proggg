@@ -98,16 +98,16 @@ DEFAULT_PROD_ITEMS = [
 ]
 
 DEFAULT_FAQ = [
-    {"q": "Сколько стоит выезд дизайнера или замерщика?",
-     "a": "Бесплатно на территории Москвы и ближнего Подмосковья. Дизайнер приезжает с образцами материалов, замерщик снимает геометрию помещения."},
-    {"q": "Сколько изготавливается мебель?",
-     "a": "В среднем 21 день с момента подписания договора и согласования проекта. Сложные проекты с камнем и эмалью — до 35 дней."},
-    {"q": "Можно ли собрать мебель самостоятельно?",
-     "a": "Можно, но гарантия на монтаж в этом случае не распространяется. Мы рекомендуем сборку нашими сборщиками — это фиксированная доля от стоимости."},
-    {"q": "Сколько стоит сборка?",
-     "a": "10% от стоимости мебели. В стоимость входит подключение встроенной техники и настройка фурнитуры."},
-    {"q": "Что входит в цену кухни?",
-     "a": "Корпус, фасады, фурнитура, столешница с выпилами, кромка, доставка и монтаж. Техника, мойка и подъём на этаж без лифта — обсуждаются отдельно."},
+    {"q": "Сколько стоит кухня на заказ?",
+     "a": "Стоимость зависит от размеров, конфигурации, фасадов, фурнитуры, столешницы и наполнения. Для предварительного расчёта пришлите планировку или размеры; точная сумма фиксируется после согласования спецификации."},
+    {"q": "У 40/60 собственное производство?",
+     "a": "Нет. Изготовление выполняет партнёрская производственная площадка по согласованной документации. 40/60 ведёт клиента, проект, комплектацию и контроль исполнения в рамках договора."},
+    {"q": "Можно ли рассчитать мебель по дизайн-проекту?",
+     "a": "Да. Пришлите чертежи, спецификацию или планировку. Мы проверим исходные данные и уточним, что необходимо для корректного расчёта."},
+    {"q": "Вы работаете только с кухнями?",
+     "a": "Нет. Также проектируем шкафы, гардеробные, прихожие, ТВ-зоны и другую корпусную мебель для жилых интерьеров."},
+    {"q": "Как фиксируются сроки и гарантия?",
+     "a": "Сроки, состав заказа, порядок приёмки и гарантийные условия указываются в договоре и приложениях к нему."},
 ]
 
 warnings: list[str] = []
@@ -564,19 +564,22 @@ def footer(base: str = "") -> str:
     <div>
       <p class="ftr__col-title">Разделы</p>
       <ul class="ftr__links">
+        <li><a href="{base}kitchens.html">Кухни на заказ</a></li>
+        <li><a href="{base}wardrobes.html">Шкафы и гардеробные</a></li>
+        <li><a href="{base}furniture.html">Корпусная мебель</a></li>
+        <li><a href="{base}prices.html">Стоимость</a></li>
         <li><a href="{base}portfolio.html">Портфолио</a></li>
-        <li><a href="{base}articles.html">Статьи для заказчиков</a></li>
-        <li><a href="{base}standards.html">Стандарты 40/60</a></li>
-        <li><a href="{base}about.html">О компании</a></li>
+        <li><a href="{base}articles.html">Журнал</a></li>
       </ul>
     </div>
     <div>
       <p class="ftr__col-title">Документы</p>
       <ul class="ftr__links">
-        <li><a href="{base}requirements.html">Требования к мебели</a></li>
-        <li><a href="{base}warranty.html">Гарантия</a></li>
+        <li><a href="{base}designers.html">Дизайнерам</a></li>
         <li><a href="{base}partners.html">Партнёрам</a></li>
-        <li><button type="button" data-modal-open="lead">Записаться на замер</button></li>
+        <li><a href="{base}about.html">О компании</a></li>
+        <li><a href="{base}standards.html">Стандарты контроля</a></li>
+        <li><a href="{base}warranty.html">Гарантия и сервис</a></li>
       </ul>
     </div>
     <div>
@@ -608,7 +611,7 @@ def modals(base: str = "") -> str:
     </button>
     <p class="modal__eyebrow">Заявка</p>
     <h2 class="modal__title" id="lead-title">Обсудим ваш мебельный проект</h2>
-    <p class="modal__sub">Оставьте контакт — дизайнер свяжется в течение 15 минут, уточнит размеры и пришлёт смету. Замер и расчёт бесплатны.</p>
+    <p class="modal__sub">Оставьте контакт и кратко опишите задачу. Команда 40/60 уточнит вводные данные и согласует следующий шаг.</p>
     <div class="form-success">
       <div class="form-success__icon">✓</div>
       <p class="form-success__title">Заявка отправлена</p>
@@ -1083,8 +1086,8 @@ def build_index(site: dict, projects: list[dict], articles: list[dict]) -> str:
   <div class="wrap split">
     <div>
       <p class="eyebrow" data-cms="production.eyebrow">{esc(prod.get('eyebrow') or 'Производство')}</p>
-      <h2 class="display display--l" data-cms="production.title">{prod.get('title') or 'Свой цех — значит <em>свои сроки</em>'}</h2>
-      <p class="lead" style="margin-top:18px" data-cms="production.text">{esc(prod.get('text') or 'Мы не перепродаём чужие кухни. Проектируем, раскраиваем, кромкуем и собираем сами: поэтому отвечаем за каждый зазор и не зависим от подрядчиков.')}</p>
+      <h2 class="display display--l" data-cms="production.title">{prod.get('title') or 'Партнёрское изготовление. Контроль <em>40/60</em>'}</h2>
+      <p class="lead" style="margin-top:18px" data-cms="production.text">{esc(prod.get('text') or 'Собственного цеха у 40/60 нет. Изготовление выполняет партнёрская площадка по утверждённым чертежам и спецификации. Мы ведём проект, координируем комплектацию и проверяем исполнение в рамках договора.')}</p>
       <ul class="steps" style="margin-top:26px;grid-template-columns:1fr 1fr">{prod_steps}</ul>
     </div>
     <figure class="split__media">
@@ -1111,6 +1114,20 @@ def build_index(site: dict, projects: list[dict], articles: list[dict]) -> str:
         ],
     }
 
+    services_block = """<section class="sec sec--tight sec--line" id="services">
+  <div class="wrap">
+    <div class="sec__head">
+      <div><p class="eyebrow">Направления</p><h2 class="display display--xl">Мебель под <em>задачу и пространство</em></h2></div>
+      <div><p class="lead">Начните с нужного раздела: посмотрите, что входит в проект, как проходит работа и какие данные нужны для расчёта.</p></div>
+    </div>
+    <ul class="std-grid">
+      <li class="std-card"><span class="std-card__num">01</span><h3 class="std-card__title">Кухни на заказ</h3><p class="std-card__text">Планировка, фасады, фурнитура, столешница и техника — в одном согласованном проекте.</p><a class="sec__link" href="kitchens.html">Кухни в Москве →</a></li>
+      <li class="std-card"><span class="std-card__num">02</span><h3 class="std-card__title">Шкафы и гардеробные</h3><p class="std-card__text">Встроенные системы хранения, шкафы в нишу, прихожие и гардеробные по размерам.</p><a class="sec__link" href="wardrobes.html">Шкафы на заказ →</a></li>
+      <li class="std-card"><span class="std-card__num">03</span><h3 class="std-card__title">Корпусная мебель</h3><p class="std-card__text">ТВ-зоны, тумбы, мебель для спальни, ванной и комплексная меблировка.</p><a class="sec__link" href="furniture.html">Корпусная мебель →</a></li>
+      <li class="std-card"><span class="std-card__num">04</span><h3 class="std-card__title">Стоимость проекта</h3><p class="std-card__text">Разбираем, из чего складывается цена и какие параметры нужны для предварительного расчёта.</p><a class="sec__link" href="prices.html">Как формируется цена →</a></li>
+    </ul>
+  </div>
+</section>"""
     hero = site.get("hero") or {}
     body = f"""<section class="hero" id="top">
   <div class="hero__media">
@@ -1133,6 +1150,8 @@ def build_index(site: dict, projects: list[dict], articles: list[dict]) -> str:
     </div>
   </div>
 </section>
+
+{services_block}
 
 <section class="sec" id="portfolio">
   <div class="wrap">
@@ -1182,8 +1201,8 @@ def build_index(site: dict, projects: list[dict], articles: list[dict]) -> str:
 {cta_band(_site=site)}"""
 
     return page(
-        title="Кухни и корпусная мебель на заказ в Москве — 40/60 Design",
-        description="Производство кухонь и корпусной мебели на заказ в Москве и области. Своё производство, срок 21 день, гарантия 3 года, бесплатный замер и расчёт.",
+        title="Кухни и мебель на заказ в Москве — 40/60 Design",
+        description="40/60 Design проектирует кухни и корпусную мебель на заказ в Москве и области. Организуем изготовление на партнёрской площадке, ведём комплектацию и контролируем монтаж.",
         canonical=SITE + "/",
         body=body,
         active="index.html",
@@ -1700,7 +1719,7 @@ def build_landing_page(item: dict) -> str:
 
 def partner_form() -> str:
     """Форма заявки на партнёрство — как в исходнике, но на общих компонентах."""
-    spheres = ["Дизайнер интерьеров", "Агентство недвижимости", "Строительная компания", "Мебельный салон", "Другое"]
+    spheres = ["Дизайнер интерьеров", "Архитектор", "Ремонтная компания", "Прораб / комплектатор", "Агентство недвижимости", "Другое"]
     options = "".join(f'<option value="{esc(s)}">{esc(s)}</option>' for s in spheres)
     return f"""<section class="sec sec--line" id="partner-form">
   <div class="wrap split">
