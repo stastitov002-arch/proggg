@@ -1729,3 +1729,8 @@ body[data-page="partners"] .editorial-hero--partners .editorial-hero__image--par
     justify-self: stretch;
   }
 }
+
+
+/* Текстовый логотип без графического знака */
+.brand__mark { display: none !important; }
+.brand { gap: 0; }
