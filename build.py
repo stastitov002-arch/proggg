@@ -1705,36 +1705,32 @@ def build_doc_page(doc: dict, name: str) -> str:
 
 
 def partner_form() -> str:
-    """Форма заявки на партнёрство — как в исходнике, но на общих компонентах."""
+    """Партнёрская форма в открытой редакционной композиции."""
     spheres = ["Дизайнер интерьеров", "Агентство недвижимости", "Строительная компания", "Мебельный салон", "Другое"]
     options = "".join(f'<option value="{esc(s)}">{esc(s)}</option>' for s in spheres)
-    return f"""<section class="sec sec--line" id="partner-form">
-  <div class="wrap split">
-    <div>
-      <p class="eyebrow">Заявка</p>
-      <h2 class="display display--l">Стать <em>партнёром</em></h2>
-      <p class="lead" style="margin-top:16px">Заполните форму — менеджер свяжется, расскажет об условиях, вознаграждении и ответит на вопросы. Или напишите напрямую в Telegram.</p>
-      <div class="btn-row">
-        <a class="btn btn--ghost" href="{TG}" target="_blank" rel="noopener">Написать в Telegram</a>
-        <a class="btn" href="{PHONE1_HREF}">{PHONE1}</a>
+    return f"""<section class="partner-contact" id="partner-form">
+  <div class="wrap partner-contact__inner">
+    <div class="partner-contact__copy">
+      <p class="eyebrow">Следующий шаг</p>
+      <h2 class="partner-contact__title">Обсудим <em>сотрудничество</em></h2>
+      <p class="partner-contact__lead">Расскажите о своей деятельности и задачах. Обсудим условия, формат взаимодействия и ближайшие проекты.</p>
+      <a class="partner-contact__telegram" href="{TG}" target="_blank" rel="noopener">Или напишите нам в Telegram <span aria-hidden="true">↗</span></a>
+      <div class="partner-contact__steps">
+        <div><span>01</span><p>Получаем вашу заявку</p></div>
+        <div><span>02</span><p>Связываемся и обсуждаем условия</p></div>
+        <div><span>03</span><p>Согласуем первый проект</p></div>
       </div>
-      <ul class="steps" style="margin-top:28px;grid-template-columns:1fr 1fr">
-        <li class="steps__item"><span class="steps__num">01</span><div><p class="steps__title">Заявка</p><p class="steps__text">Отвечаем в течение 15 минут</p></div></li>
-        <li class="steps__item"><span class="steps__num">02</span><div><p class="steps__title">Договор</p><p class="steps__text">Условия и вознаграждение</p></div></li>
-        <li class="steps__item"><span class="steps__num">03</span><div><p class="steps__title">Проект</p><p class="steps__text">Берём работу на себя</p></div></li>
-        <li class="steps__item"><span class="steps__num">04</span><div><p class="steps__title">Выплата</p><p class="steps__text">После сдачи объекта</p></div></li>
-      </ul>
     </div>
-    <div class="spec" style="position:static">
+    <div class="partner-contact__panel">
       <div class="form-success">
         <div class="form-success__icon">✓</div>
         <p class="form-success__title">Заявка отправлена</p>
-        <p class="form-success__text">Спасибо! Менеджер свяжется с вами в ближайшее время.</p>
+        <p class="form-success__text">Спасибо! Мы свяжемся с вами и обсудим детали сотрудничества.</p>
       </div>
       <form data-lead-form data-source="Партнёрская заявка" novalidate>
         <div class="field">
           <label class="field__label" for="pt-name">Ваше имя</label>
-          <input class="field__input" id="pt-name" name="name" type="text" placeholder="Например, Андрей Белов" required autocomplete="name">
+          <input class="field__input" id="pt-name" name="name" type="text" placeholder="Как к вам обращаться" required autocomplete="name">
         </div>
         <div class="field">
           <label class="field__label" for="pt-phone">Телефон</label>
@@ -1748,8 +1744,8 @@ def partner_form() -> str:
           </select>
         </div>
         <div class="field">
-          <label class="field__label" for="pt-comment">Комментарий — не обязательно</label>
-          <textarea class="field__textarea" id="pt-comment" name="message" placeholder="Коротко о вашей задаче или объёме проектов"></textarea>
+          <label class="field__label" for="pt-comment">Комментарий — необязательно</label>
+          <textarea class="field__textarea" id="pt-comment" name="message" placeholder="Какие проекты или задачи хотите передавать"></textarea>
         </div>
         <label class="consent">
           <input type="checkbox">
@@ -1757,7 +1753,7 @@ def partner_form() -> str:
           <span>Я согласен на обработку персональных данных</span>
         </label>
         <p class="consent__err">Поставьте галочку — без согласия мы не можем принять заявку</p>
-        <p class="form-error" hidden style="color:var(--c-error);font-size:12px;margin:0 0 12px"></p>
+        <p class="form-error" hidden></p>
         <button type="submit" class="btn btn--solid btn--block">Отправить заявку</button>
       </form>
     </div>
