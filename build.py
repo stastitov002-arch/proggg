@@ -1071,6 +1071,9 @@ def build_index(site: dict, projects: list[dict], articles: list[dict]) -> str:
       <h2 class="display display--l" data-cms="production.title">{prod.get('title') or 'Свой цех — значит <em>свои сроки</em>'}</h2>
       <p class="lead" style="margin-top:18px" data-cms="production.text">{esc(prod.get('text') or 'Мы не перепродаём чужие кухни. Проектируем, раскраиваем, кромкуем и собираем сами: поэтому отвечаем за каждый зазор и не зависим от подрядчиков.')}</p>
       <ul class="steps" style="margin-top:26px;grid-template-columns:1fr 1fr">{prod_steps}</ul>
+      <div class="btn-row" style="margin-top:26px">
+        <button class="btn btn--solid" type="button" data-modal-open="showroom">Записаться в шоурум</button>
+      </div>
     </div>
     <figure class="split__media">
       <img src="{esc(norm_path(prod.get('image') or 'images/showroom.jpg'))}" alt="{esc(prod.get('caption') or 'Шоурум 40/60 Design: образцы фасадов и камня')}" width="900" height="700" loading="lazy" data-fallback>
@@ -1205,8 +1208,6 @@ def build_index(site: dict, projects: list[dict], articles: list[dict]) -> str:
 {steps_block}
 
 {production_block}
-
-{showroom_block}
 
 {articles_block}
 
