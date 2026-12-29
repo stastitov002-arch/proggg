@@ -113,26 +113,30 @@
   </div>
 </header>
 
-<section class="hero hero--warranty" id="top">
-  <div class="hero__media">
-    <img class="hero__img" src="images/hero.jpg" alt="Кухня 40/60 Design в интерьере" width="1920" height="1080" fetchpriority="high">
-    <div class="hero__veil"></div>
-  </div>
-  <div class="hero__in">
-    <p class="hero__eyebrow">Сервис и ответственность</p>
-    <h1 class="hero__title">Мы отвечаем за <em>результат</em><span style="color:var(--c-gold-hi)">.</span></h1>
-    <p class="hero__sub">Качественная мебель — это не только материалы и исполнение. Это ещё и ответственность за результат после установки.</p>
-    <div class="hero__badges">
-      <span class="hero__badge">До 10 лет гарантии</span>
-      <span class="hero__badge">Условия в договоре</span>
-      <span class="hero__badge">Сервис после установки</span>
+<section class="editorial-hero editorial-hero--warranty">
+  <div class="editorial-hero__inner">
+    <div class="editorial-hero__copy">
+      <nav class="crumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a><span>/</span><span aria-current="page">Сервис и ответственность</span></nav>
+      <p class="eyebrow">Сервис и ответственность</p>
+      <h1 class="editorial-hero__title">Мы отвечаем за результат</h1>
+      <p class="editorial-hero__lead">Качественная мебель — это не только материалы и исполнение. Это ещё и ответственность за результат после установки.</p>
+      <div class="editorial-hero__actions">
+        <button class="btn btn--solid" type="button" data-modal-open="lead">Задать вопрос</button>
+        <a class="btn btn--ghost" href="tel:+79015861488">Позвонить нам</a>
+      </div>
     </div>
-    <div class="hero__actions">
-      <a class="btn btn--solid" href="#сроки-гарантии">Условия гарантии</a>
-      <a class="btn btn--ghost" href="#гарантийное-обращение">Задать вопрос</a>
+    <div class="editorial-warranty-visual">
+      <div class="editorial-warranty-visual__photo">
+        <img src="images/hero.jpg" alt="Кухня 40/60 Design в интерьере" width="1200" height="900" fetchpriority="high">
+      </div>
+      <div class="editorial-warranty-visual__seal" aria-label="Гарантия на отдельные материалы и фасады до десяти лет">
+        <span class="editorial-warranty-visual__number">10</span>
+        <span class="editorial-warranty-visual__label">лет</span>
+        <span class="editorial-warranty-visual__note">максимальный срок гарантии</span>
+      </div>
+      <p class="editorial-warranty-visual__foot">Срок зависит от материала и комплектующих. Условия фиксируются в договоре.</p>
     </div>
   </div>
-  <a class="hero__scroll" href="#сроки-гарантии"><span class="hero__scroll-line"></span><span>Подробнее</span></a>
 </section>
 <section class="sec sec--tight editorial-content warranty-content">
   <div class="prose editorial-content__inner">
@@ -182,11 +186,11 @@
 </ul>
 <h2 id="правила-эксплуатации">Правила эксплуатации</h2>
 <p class="warranty-section-lead">Несколько условий, которые помогают сохранить внешний вид мебели и корректную работу механизмов.</p>
-<div class="warranty-care warranty-care--open">
-  <section class="warranty-care__item"><span class="warranty-care__index">01 / МИКРОКЛИМАТ</span><div class="warranty-care__body"><h3>Климат</h3><p class="warranty-care__value">+18…+25 °C <i>·</i> 40–60%</p><p>Поддерживайте температуру и влажность в помещении в этих пределах.</p></div></section>
-  <section class="warranty-care__item"><span class="warranty-care__index">02 / ВЛАГА</span><div class="warranty-care__body"><h3>Влага и пар</h3><ul><li>Вытирайте влагу с поверхностей сразу.</li><li>Используйте вытяжку во время приготовления пищи.</li><li>Не допускайте длительного воздействия пара.</li><li>Не открывайте посудомоечную машину сразу после завершения программы.</li></ul></div></section>
-  <section class="warranty-care__item"><span class="warranty-care__index">03 / ПОВЕРХНОСТИ</span><div class="warranty-care__body"><h3>Столешницы</h3><ul><li>Не ставьте горячую посуду непосредственно на поверхность.</li><li>Не режьте продукты прямо на столешнице.</li><li>Не допускайте длительного контакта с красящими жидкостями.</li><li>Для искусственной каменной мойки перед сливом кипятка включайте холодную воду.</li></ul></div></section>
-  <section class="warranty-care__item"><span class="warranty-care__index">04 / ЧИСТКА</span><div class="warranty-care__body"><h3>Уход</h3><ul><li>Используйте мягкую ткань и подходящие чистящие средства.</li><li>Не используйте ацетон, бензин, кислоты, щёлочи и абразивы.</li><li>Сразу удаляйте загрязнения и влагу.</li></ul></div></section>
+<div class="warranty-care">
+  <section class="warranty-care__item"><span class="warranty-care__index">01 / МИКРОКЛИМАТ</span><h3>Климат</h3><p class="warranty-care__value">+18…+25 °C <i>·</i> 40–60%</p><p>Поддерживайте температуру и влажность в помещении в этих пределах.</p></section>
+  <section class="warranty-care__item"><span class="warranty-care__index">02 / ВЛАГА</span><h3>Влага и пар</h3><ul><li>Вытирайте влагу с поверхностей сразу.</li><li>Используйте вытяжку во время приготовления пищи.</li><li>Не допускайте длительного воздействия пара.</li><li>Не открывайте посудомоечную машину сразу после завершения программы.</li></ul></section>
+  <section class="warranty-care__item"><span class="warranty-care__index">03 / ПОВЕРХНОСТИ</span><h3>Столешницы</h3><ul><li>Не ставьте горячую посуду непосредственно на поверхность.</li><li>Не режьте продукты прямо на столешнице.</li><li>Не допускайте длительного контакта с красящими жидкостями.</li><li>Для искусственной каменной мойки перед сливом кипятка включайте холодную воду.</li></ul></section>
+  <section class="warranty-care__item"><span class="warranty-care__index">04 / ЧИСТКА</span><h3>Уход</h3><ul><li>Используйте мягкую ткань и подходящие чистящие средства.</li><li>Не используйте ацетон, бензин, кислоты, щёлочи и абразивы.</li><li>Сразу удаляйте загрязнения и влагу.</li></ul></section>
 </div>
 <h2 id="допустимые-нагрузки">Допустимые нагрузки</h2>
 <p class="warranty-section-lead">Нагрузка должна распределяться равномерно. Не превышайте значения, указанные для каждого элемента.</p>
@@ -215,35 +219,41 @@
 </div>
 <h2 id="гарантийное-обращение">Гарантийное обращение</h2>
 <p class="warranty-section-lead">Опишите проблему — мы изучим обращение и свяжемся с вами.</p>
-<div class="warranty-request">
-  <form class="warranty-request__form" data-lead-form data-source="Гарантийное обращение" novalidate>
+<div class="warranty-form-layout">
+  <div class="warranty-form-layout__aside">
+    <span class="warranty-form-layout__number">40/60</span>
+    <p>Сервис после установки — часть нашей ответственности за проект.</p>
+    <a class="anchor-link" href="https://t.me/design4060" target="_blank" rel="noopener">Написать Ивану в Telegram <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="warranty-form-layout__form">
     <div class="form-success">
       <div class="form-success__icon">✓</div>
       <p class="form-success__title">Обращение отправлено</p>
       <p class="form-success__text">Спасибо! Мы изучим описание и свяжемся с вами в рабочее время.</p>
     </div>
-    <div class="field">
-      <label class="field__label" for="warranty-name">Имя</label>
-      <input class="field__input" id="warranty-name" name="name" type="text" placeholder="Как к вам обращаться" required autocomplete="name">
-    </div>
-    <div class="field">
-      <label class="field__label" for="warranty-phone">Телефон</label>
-      <input class="field__input" id="warranty-phone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required autocomplete="tel">
-    </div>
-    <div class="field">
-      <label class="field__label" for="warranty-message">Описание проблемы</label>
-      <textarea class="field__textarea" id="warranty-message" name="message" placeholder="Что произошло, когда и при каких обстоятельствах" required></textarea>
-    </div>
-    <label class="consent">
-      <input type="checkbox">
-      <span class="consent__box">✓</span>
-      <span>Я согласен на <a href="privacy.html" target="_blank" rel="noopener">обработку персональных данных</a></span>
-    </label>
-    <p class="consent__err">Поставьте галочку — без согласия мы не можем принять обращение</p>
-    <p class="form-error" hidden></p>
-    <button type="submit" class="btn btn--solid btn--block">Отправить обращение</button>
-    <p class="form-note">Или напишите Ивану в <a href="https://t.me/design4060" target="_blank" rel="noopener">Telegram</a>.</p>
-  </form>
+    <form data-lead-form data-source="Гарантийное обращение" novalidate>
+      <div class="field">
+        <label class="field__label" for="warranty-name">Имя</label>
+        <input class="field__input" id="warranty-name" name="name" type="text" placeholder="Как к вам обращаться" required autocomplete="name">
+      </div>
+      <div class="field">
+        <label class="field__label" for="warranty-phone">Телефон</label>
+        <input class="field__input" id="warranty-phone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required autocomplete="tel">
+      </div>
+      <div class="field">
+        <label class="field__label" for="warranty-message">Описание проблемы</label>
+        <textarea class="field__textarea" id="warranty-message" name="message" placeholder="Что произошло, когда и при каких обстоятельствах" required></textarea>
+      </div>
+      <label class="consent">
+        <input type="checkbox">
+        <span class="consent__box">✓</span>
+        <span>Я согласен на <a href="privacy.html" target="_blank" rel="noopener">обработку персональных данных</a></span>
+      </label>
+      <p class="consent__err">Поставьте галочку — без согласия мы не можем принять обращение</p>
+      <p class="form-error" hidden></p>
+      <button type="submit" class="btn btn--solid btn--block">Отправить обращение</button>
+    </form>
+  </div>
 </div>
   </div>
 </section>
