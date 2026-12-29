@@ -1563,12 +1563,12 @@ def build_doc_page(doc: dict, name: str) -> str:
       <div class="editorial-warranty-visual__photo">
         <img src="images/hero.jpg" alt="Кухня 40/60 Design в интерьере" width="1200" height="900" fetchpriority="high">
       </div>
-      <div class="editorial-warranty-visual__seal" aria-label="Три года гарантии на корпус, фасады и фурнитуру">
-        <span class="editorial-warranty-visual__number">3</span>
-        <span class="editorial-warranty-visual__label">года</span>
-        <span class="editorial-warranty-visual__note">на корпус, фасады и фурнитуру</span>
+      <div class="editorial-warranty-visual__seal" aria-label="Гарантия на отдельные материалы и фасады до десяти лет">
+        <span class="editorial-warranty-visual__number">10</span>
+        <span class="editorial-warranty-visual__label">лет</span>
+        <span class="editorial-warranty-visual__note">максимальный срок гарантии</span>
       </div>
-      <p class="editorial-warranty-visual__foot">1 год на монтажные работы. Сроки по столешницам фиксируются в договоре.</p>
+      <p class="editorial-warranty-visual__foot">Срок зависит от материала и комплектующих. Условия фиксируются в договоре.</p>
     </div>
   </div>
 </section>"""
@@ -1610,7 +1610,7 @@ def build_doc_page(doc: dict, name: str) -> str:
         og_image = "images/og-cover.jpg"
 
     body = f"""{hero}
-<section class="sec sec--tight editorial-content{" standards-content" if name == "standards" else ""}">
+<section class="sec sec--tight editorial-content{" standards-content" if name == "standards" else ""}{" warranty-content" if name == "warranty" else ""}">
   <div class="prose editorial-content__inner">
     {body_html}
   </div>
