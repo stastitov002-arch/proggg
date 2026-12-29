@@ -1644,6 +1644,9 @@ def build_doc_page(doc: dict, name: str) -> str:
 
     elif name == "partners":
         hero = f"""<section class="editorial-hero editorial-hero--partners">
+  <figure class="editorial-hero__image editorial-hero__image--partner" aria-label="Реализованный проект кухни 40/60 Design">
+    <img src="images/uploads/photo_5386502620211519250_y.jpg" alt="Реализованная кухня 40/60 Design с тёмными фасадами и деревянной столешницей" width="1600" height="1200" fetchpriority="high">
+  </figure>
   <div class="editorial-hero__inner">
     <div class="editorial-hero__copy">
       {crumbs}
@@ -1658,10 +1661,6 @@ def build_doc_page(doc: dict, name: str) -> str:
         <span>Дизайнеры</span><span>Строительные компании</span><span>Агентства недвижимости</span><span>Мебельные салоны</span>
       </div>
     </div>
-    <figure class="editorial-hero__image editorial-hero__image--partner">
-      <img src="images/uploads/photo_5386502620211519250_y.jpg" alt="Реализованная кухня 40/60 Design: тёмно-серые фасады, деревянные элементы и остров" width="1200" height="900" fetchpriority="high">
-      <figcaption><a class="btn btn--solid partner-hero__cta" href="#partner-form">Стать партнёром</a></figcaption>
-    </figure>
   </div>
 </section>"""
         og_image = "images/uploads/photo_5386502620211519250_y.jpg"
