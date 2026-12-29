@@ -1079,6 +1079,69 @@ def build_index(site: dict, projects: list[dict], articles: list[dict]) -> str:
   </div>
 </section>"""
 
+    # ---- Шоурум и отдельная запись на визит
+    showroom = site.get("showroom") or {}
+    showroom_block = f"""<section class="sec sec--line" id="showroom">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow" data-cms="showroom.eyebrow">{esc(showroom.get('eyebrow') or 'Шоурум')}</p>
+      <h2 class="display display--l" data-cms="showroom.title">{showroom.get('title') or 'Приезжайте <em>в наш шоурум</em>'}</h2>
+      <p class="lead" style="margin-top:18px" data-cms="showroom.text">{esc(showroom.get('text') or 'Посмотрите образцы фасадов и материалов вживую, сравните оттенки и обсудите проект с дизайнером.')}</p>
+      <p style="margin-top:22px"><span class="hero__badge" data-cms="showroom.badge">{esc(showroom.get('badge') or 'выставка материалов')}</span></p>
+      <div class="btn-row" style="margin-top:26px">
+        <button class="btn btn--solid" type="button" data-modal-open="showroom" data-cms="showroom.btn">{esc(showroom.get('btn') or 'Записаться на визит')}</button>
+      </div>
+    </div>
+    <figure class="split__media">
+      <img src="images/showroom.jpg" alt="Шоурум 40/60 Design: образцы фасадов и материалов" width="900" height="700" loading="lazy" data-fallback>
+      <figcaption class="split__caption">Образцы фасадов, фактур и камня — можно посмотреть и сравнить перед заказом.</figcaption>
+    </figure>
+  </div>
+</section>"""
+
+    showroom_modal = """<div class="modal" id="modal-showroom" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="showroom-title">
+  <div class="modal__bd" data-modal-close></div>
+  <div class="modal__dlg">
+    <button type="button" class="modal__close" data-modal-close aria-label="Закрыть">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <p class="modal__eyebrow">Шоурум 40/60 Design</p>
+    <h2 class="modal__title" id="showroom-title">Запись на визит</h2>
+    <p class="modal__sub">Оставьте контакты — мы свяжемся с вами и согласуем удобное время посещения.</p>
+    <div class="form-success">
+      <div class="form-success__icon">✓</div>
+      <p class="form-success__title">Заявка отправлена</p>
+      <p class="form-success__text">Мы свяжемся с вами, чтобы подтвердить визит в шоурум.</p>
+    </div>
+    <form data-lead-form data-source="Запись в шоурум" novalidate>
+      <div class="field">
+        <label class="field__label" for="showroom-name">Имя</label>
+        <input class="field__input" id="showroom-name" name="name" type="text" placeholder="Как к вам обращаться" required autocomplete="name">
+      </div>
+      <div class="field">
+        <label class="field__label" for="showroom-phone">Телефон</label>
+        <input class="field__input" id="showroom-phone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required autocomplete="tel">
+      </div>
+      <div class="field">
+        <label class="field__label" for="showroom-tg">Telegram — необязательно</label>
+        <input class="field__input" id="showroom-tg" name="tg" type="text" placeholder="@username">
+      </div>
+      <div class="field">
+        <label class="field__label" for="showroom-message">Пожелания по времени — необязательно</label>
+        <textarea class="field__textarea" id="showroom-message" name="message" placeholder="Например, будни после 18:00"></textarea>
+      </div>
+      <label class="consent">
+        <input type="checkbox">
+        <span class="consent__box">✓</span>
+        <span>Я согласен на обработку персональных данных</span>
+      </label>
+      <p class="consent__err">Поставьте галочку — без согласия мы не можем принять заявку</p>
+      <p class="form-error" hidden style="color:var(--c-error);font-size:12px;margin:0 0 12px"></p>
+      <button type="submit" class="btn btn--solid btn--block">Отправить заявку</button>
+    </form>
+  </div>
+</div>"""
+
     # ---- FAQ
     faq_data = site.get("faq") or {}
     faq_items_src = faq_data.get("items") if isinstance(faq_data.get("items"), list) and faq_data["items"] else DEFAULT_FAQ
@@ -1143,7 +1206,11 @@ def build_index(site: dict, projects: list[dict], articles: list[dict]) -> str:
 
 {production_block}
 
+{showroom_block}
+
 {articles_block}
+
+{showroom_modal}
 
 {standards_block}
 
