@@ -1734,3 +1734,209 @@ body[data-page="partners"] .editorial-hero--partners .editorial-hero__image--par
 /* Текстовый логотип без графического знака */
 .brand__mark { display: none !important; }
 .brand { gap: 0; }
+
+
+/* ==========================================================================
+   WARRANTY — editorial layout
+   ========================================================================== */
+.warranty-content .editorial-content__inner{
+  max-width:1080px;
+}
+.warranty-content .warranty-overline{
+  display:flex;align-items:center;gap:12px;
+  margin:0 0 34px;padding-bottom:16px;
+  border-bottom:1px solid var(--c-line);
+  color:var(--c-muted);font-size:10px;letter-spacing:.24em;text-transform:uppercase;
+}
+.warranty-content .warranty-overline span{color:var(--c-gold)}
+.warranty-content .prose > h2{
+  display:grid;grid-template-columns:58px minmax(0,1fr);align-items:start;
+  gap:20px;margin:clamp(72px,9vw,116px) 0 22px;
+  padding-top:22px;border-top:1px solid var(--c-line);
+  font-family:var(--font-display);font-size:clamp(34px,4.2vw,54px);
+  font-weight:500;line-height:1.02;letter-spacing:-.025em;color:var(--c-text);
+}
+.warranty-content .prose > h2::before{
+  content:"";display:block;width:34px;height:1px;margin-top:22px;background:var(--c-gold);
+}
+.warranty-content .prose > h2:first-of-type{margin-top:0}
+.warranty-content .warranty-section-lead{
+  max-width:68ch;margin:0 0 28px;color:var(--c-muted);font-size:15px;line-height:1.8;
+}
+.warranty-content .warranty-footnote{
+  max-width:74ch;margin:16px 0 0;color:var(--c-muted);font-size:12px;line-height:1.7;
+}
+.warranty-content .warranty-terms,
+.warranty-content .warranty-loads{
+  width:100%;border-collapse:collapse;border-top:1px solid var(--c-line-strong);
+  border-bottom:1px solid var(--c-line-strong);margin:28px 0 0;
+}
+.warranty-content .warranty-terms th,
+.warranty-content .warranty-loads th{
+  padding:13px 18px;text-align:left;color:var(--c-muted);
+  font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+  border-bottom:1px solid var(--c-line-strong);
+}
+.warranty-content .warranty-terms th:last-child,
+.warranty-content .warranty-loads th:last-child{width:190px;text-align:right}
+.warranty-content .warranty-terms td,
+.warranty-content .warranty-loads td{
+  padding:15px 18px;border-bottom:1px solid rgba(200,165,114,.10);
+  color:var(--c-text-soft);font-size:14px;line-height:1.5;
+}
+.warranty-content .warranty-terms td:last-child,
+.warranty-content .warranty-loads td:last-child{
+  text-align:right;color:var(--c-gold-hi);font-family:var(--font-display);
+  font-size:23px;font-weight:500;white-space:nowrap;
+}
+.warranty-content .warranty-terms tr:first-child td{
+  background:linear-gradient(90deg,rgba(200,165,114,.09),transparent 82%);
+}
+.warranty-content .warranty-terms tr:first-child td:last-child{font-size:34px}
+.warranty-content .warranty-terms strong,
+.warranty-content .warranty-loads strong{font:inherit;color:inherit}
+.warranty-content .warranty-terms__manufacturer{
+  display:inline-block;max-width:180px;color:var(--c-text-soft);
+  font:500 11px/1.5 var(--font-sans);white-space:normal;
+}
+.warranty-content .warranty-scope{
+  display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--c-line-strong);
+}
+.warranty-content .warranty-scope__item{
+  display:grid;grid-template-columns:46px minmax(0,1fr);gap:14px;
+  padding:24px 24px 26px 0;border-bottom:1px solid var(--c-line);
+}
+.warranty-content .warranty-scope__item:nth-child(odd){border-right:1px solid var(--c-line);padding-right:30px}
+.warranty-content .warranty-scope__item:nth-child(even){padding-left:30px}
+.warranty-content .warranty-scope__item>span{
+  color:var(--c-gold);font:500 13px var(--font-sans);letter-spacing:.08em;
+}
+.warranty-content .warranty-scope h3,
+.warranty-content .warranty-care h3{
+  margin:0 0 8px;color:var(--c-text);font:500 22px/1.2 var(--font-display);
+}
+.warranty-content .warranty-scope p,
+.warranty-content .warranty-care p,
+.warranty-content .warranty-care li{
+  color:var(--c-muted);font-size:13px;line-height:1.75;
+}
+.warranty-content .warranty-exclusions{
+  list-style:none;max-width:900px;margin:0;padding:0;border-top:1px solid var(--c-line);
+}
+.warranty-content .warranty-exclusions li{
+  position:relative;padding:14px 12px 14px 28px;border-bottom:1px solid var(--c-line);
+  color:var(--c-text-soft);font-size:13px;line-height:1.7;
+}
+.warranty-content .warranty-exclusions li::before{
+  content:"—";position:absolute;left:0;top:14px;color:var(--c-gold-dim);
+}
+.warranty-content .warranty-care{
+  display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--c-line-strong);
+  border-left:1px solid var(--c-line);
+}
+.warranty-content .warranty-care__item{
+  min-width:0;padding:26px 28px 30px;border-right:1px solid var(--c-line);
+  border-bottom:1px solid var(--c-line);
+}
+.warranty-content .warranty-care__index{
+  display:block;margin-bottom:24px;color:var(--c-gold);
+  font-size:9px;letter-spacing:.2em;text-transform:uppercase;
+}
+.warranty-content .warranty-care h3{font-size:26px;margin-bottom:12px}
+.warranty-content .warranty-care__value{
+  margin:0 0 10px;color:var(--c-gold-hi)!important;
+  font:500 clamp(20px,2.4vw,28px)/1.2 var(--font-display)!important;
+}
+.warranty-content .warranty-care__value i{font-style:normal;color:var(--c-muted);padding:0 6px}
+.warranty-content .warranty-care ul{margin:0;padding-left:16px}
+.warranty-content .warranty-care li{padding:3px 0}
+.warranty-content .warranty-loads td:last-child{font-size:22px}
+.warranty-content .warranty-steps{
+  list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:0;margin:34px 0 0;padding:0;border-top:1px solid var(--c-line-strong);
+}
+.warranty-content .warranty-steps .steps__item{
+  display:block;min-width:0;padding:22px 18px 10px 0;border:0;
+  border-right:1px solid var(--c-line);background:none;
+}
+.warranty-content .warranty-steps .steps__item:not(:first-child){padding-left:18px}
+.warranty-content .warranty-steps .steps__item:last-child{border-right:0}
+.warranty-content .warranty-steps .steps__num{
+  display:block;margin:0 0 28px;color:var(--c-gold);
+  font:500 30px/1 var(--font-display);
+}
+.warranty-content .warranty-steps .steps__title{
+  margin:0 0 9px;color:var(--c-text);font-size:13px;font-weight:600;line-height:1.5;
+}
+.warranty-content .warranty-steps .steps__text{color:var(--c-muted);font-size:12px;line-height:1.7}
+.warranty-content .warranty-deadline{
+  display:grid;grid-template-columns:minmax(180px,.35fr) 1fr;gap:28px;
+  margin:32px 0 0;padding:24px 28px;border:1px solid var(--c-line);
+  background:linear-gradient(110deg,rgba(200,165,114,.08),rgba(200,165,114,.015));
+}
+.warranty-content .warranty-deadline__label{
+  color:var(--c-gold);font-size:9px;letter-spacing:.18em;line-height:1.7;
+}
+.warranty-content .warranty-deadline p{color:var(--c-text-soft);font-size:13px;line-height:1.8}
+.warranty-content .warranty-deadline strong{color:var(--c-gold-hi);font-weight:600}
+.warranty-content .warranty-form-layout{
+  display:grid;grid-template-columns:minmax(220px,.7fr) minmax(0,1.3fr);
+  gap:clamp(28px,6vw,80px);margin-top:34px;padding:clamp(24px,4vw,48px);
+  border:1px solid var(--c-line-strong);background:var(--c-bg-2);
+}
+.warranty-content .warranty-form-layout__aside{
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;
+  min-height:250px;padding-right:24px;border-right:1px solid var(--c-line);
+}
+.warranty-content .warranty-form-layout__number{
+  color:var(--c-gold);font:500 clamp(44px,6vw,72px)/.9 var(--font-display);letter-spacing:-.05em;
+}
+.warranty-content .warranty-form-layout__aside p{
+  max-width:24ch;color:var(--c-muted);font:400 18px/1.55 var(--font-display);
+}
+.warranty-content .warranty-form-layout__aside .anchor-link{
+  color:var(--c-gold);font-size:11px;letter-spacing:.08em;text-decoration:none;
+  border-bottom:1px solid var(--c-line-strong);padding-bottom:7px;
+}
+.warranty-content .warranty-form-layout__form{min-width:0}
+.warranty-content .warranty-form-layout__form .form-success{margin-bottom:20px}
+.warranty-content .warranty-form-layout__form .field{margin-bottom:18px}
+.warranty-content .warranty-form-layout__form .field__input,
+.warranty-content .warranty-form-layout__form .field__textarea{width:100%}
+.warranty-content .warranty-form-layout__form .field__textarea{min-height:110px}
+.warranty-content .warranty-form-layout__form .form-error{color:var(--c-error);font-size:12px;margin:0 0 12px}
+.editorial-hero--warranty .editorial-warranty-visual__seal{
+  width:clamp(150px,17vw,220px);aspect-ratio:1;border:1px solid rgba(200,165,114,.7);
+  background:rgba(13,12,13,.9);box-shadow:0 20px 70px rgba(0,0,0,.4);
+}
+.editorial-hero--warranty .editorial-warranty-visual__number{
+  font-family:var(--font-display);font-size:clamp(76px,10vw,124px);line-height:.75;
+}
+.editorial-hero--warranty .editorial-warranty-visual__label{
+  font-family:var(--font-sans);font-size:10px;letter-spacing:.3em;text-transform:uppercase;
+}
+.editorial-hero--warranty .editorial-warranty-visual__note{
+  max-width:130px;font-size:10px;line-height:1.5;text-align:center;
+}
+@media(max-width:760px){
+  .warranty-content .prose > h2{grid-template-columns:28px minmax(0,1fr);gap:12px;margin-top:64px;font-size:34px}
+  .warranty-content .prose > h2::before{width:20px;margin-top:15px}
+  .warranty-content .warranty-terms th,.warranty-content .warranty-loads th{padding:11px 8px;font-size:9px}
+  .warranty-content .warranty-terms td,.warranty-content .warranty-loads td{padding:12px 8px;font-size:12px}
+  .warranty-content .warranty-terms th:last-child,.warranty-content .warranty-loads th:last-child{width:112px}
+  .warranty-content .warranty-terms td:last-child,.warranty-content .warranty-loads td:last-child{font-size:19px}
+  .warranty-content .warranty-terms tr:first-child td:last-child{font-size:28px}
+  .warranty-content .warranty-scope{grid-template-columns:1fr}
+  .warranty-content .warranty-scope__item,
+  .warranty-content .warranty-scope__item:nth-child(odd),
+  .warranty-content .warranty-scope__item:nth-child(even){padding:20px 0; border-right:0}
+  .warranty-content .warranty-care{grid-template-columns:1fr}
+  .warranty-content .warranty-care__item{padding:22px 20px}
+  .warranty-content .warranty-steps{grid-template-columns:1fr 1fr}
+  .warranty-content .warranty-steps .steps__item{padding:18px 14px 20px 0;border-bottom:1px solid var(--c-line)}
+  .warranty-content .warranty-steps .steps__item:not(:first-child){padding-left:14px}
+  .warranty-content .warranty-steps .steps__item:nth-child(odd){padding-left:0}
+  .warranty-content .warranty-deadline{grid-template-columns:1fr;gap:10px;padding:20px}
+  .warranty-content .warranty-form-layout{grid-template-columns:1fr;padding:22px;gap:26px}
+  .warranty-content .warranty-form-layout__aside{min-height:0;padding:0 0 22px;border-right:0;border-bottom:1px solid var(--c-line);gap:18px}
+}
